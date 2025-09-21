@@ -1,0 +1,465 @@
+<!-- 
+My portfolio was inspired by these two portfolios:
+  * `https://abhishekganvir.vercel.app/`
+  * `https://abdullah-portfolio-dev.vercel.app/#tech-stack`
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manar's Portfolio</title>
+  <!-- icon in the tab -->
+  <link rel="icon" href="./img/mnr_logo_sq.png" type="image/png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./styles/style.css" />
+
+  <!-- Fugaz One Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- blurs in the background -->
+  <div class="blur-background">
+    <div class="blur blur1"></div>
+    <div class="blur blur2"></div>
+    <div class="blur blur3"></div>
+  </div>
+
+  <!-------------- SECTION 1: NAV BAR -------------->
+  <div class="nav-section" id="Home">
+    <nav>
+      <div class="container">
+        <!-- logo -->
+        <a href="#Home" id="logo">
+          <img id="logo" src="./img/mnr_logo.png" alt="Manar">
+        </a>
+
+        <!-- links -->
+        <div class="links">
+          <a href="#Home">Home</a>
+          <a href="#About">About</a>
+          <a href="#Tech">Tech</a>
+          <a href="#Portofolio">Projrcts</a>
+          <a href="#Contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-------------- SECTION 2: Hero\Home -------------->
+  <div class="hero-section">
+    <!-- button 1 -->
+    <a href="#About" class="floating-btn first">
+      <div>About Me</div><span class="blur"></span>
+    </a>
+
+    <!-- My name -->
+    <p class="text-name fugaz-one-regular">Hi, I am</p>
+    <p class="name fugaz-one-regular gradient-text">MANAR AL MASHI</p>
+    <p class="text-name fugaz-one-regular">Software Engineer</p>
+
+    <!-- button 2 -->
+    <a href="#Tech" class="floating-btn sec">
+      <div>Tech</div><span class="blur"></span>
+    </a>
+
+    <!-- Contact buttons -->
+    <div class="bottom-bar">
+      <a href="https://github.com/manaralmashi" target="_blank" class="glow-box" style="--clr: rgba(255,255,255,0.6)">
+        <!-- GitHub Icon -->
+        <svg viewBox="0 0 496 512">
+          <path
+            d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z">
+          </path>
+        </svg>
+      </a>
+
+      <a href="https://www.linkedin.com/in/manaralmashi/" target="_blank" class="glow-box"
+        style="--clr: rgba(0,160,220,0.6)">
+        <!-- LinkedIn Icon -->
+        <svg viewBox="0 0 448 512">
+          <path
+            d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z">
+          </path>
+        </svg>
+      </a>
+
+      <a href="mailto:manar.almashii@gmail.com" target="_blank" class="glow-box" style="--clr: rgba(18,122,209,0.6)">
+        <!-- Mail Icon -->
+        <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" color="rgb(18, 122, 209)"
+          height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style="color: rgb(18, 122, 209);">
+          <rect width="416" height="320" x="48" y="96" fill="none" stroke-linecap="round" stroke-linejoin="round"
+            stroke-width="32" rx="40" ry="40"></rect>
+          <path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="32"
+            d="m112 160 144 112 144-112"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-------------- SECTION 3: About Me -------------->
+  <div class="content-section about-me" id="About">
+    <h2 style="text-align: center; margin-bottom: 30px;">About Me</h2>
+    <div class="about-container">
+      <p id="about-paragraph">I am a passionate <span id="SE">Software Engineer</span> who enjoys solving complex
+        problems and creating innovative solutions in the tech field. I love learning new technologies and strive to
+        deliver high-quality work that makes a positive impact. I have a special interest in both front-end and back-end
+        web development, focusing on achieving an effective balance between precise performance and user experience. I
+        also aspire to develop my skills and contribute to enriching the tech community.</p>
+    </div>
+    <a href="https://drive.google.com/drive/folders/1eHy2CBAxkEmWnYHqFVWiLNAl6EyfCh20?usp=sharing" target="_blank"
+      class="cv-btn">
+      <div>View Resume</div>
+      <span class="blur"></span>
+    </a>
+  </div>
+
+  <!-------------- SECTION 4: Techs\Skills -------------->
+  <div class="content-section tech">
+    <h2 style="text-align: center; margin-bottom: 30px;" id="Tech">My Skills</h2>
+    <div class="skills-container">
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/html_icon.png" alt="HTML">
+        </div>
+        <div class="skill-name">HTML</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/css_icon.png" alt="CSS">
+        </div>
+        <div class="skill-name">CSS</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/JavaScript_icon.png" alt="JavaScript">
+        </div>
+        <div class="skill-name">JavaScript</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/Python_icon.png" alt="Python">
+        </div>
+        <div class="skill-name">Python</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/php_icon.png" alt="PHP">
+        </div>
+        <div class="skill-name">PHP</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/Java_icon.png" alt="Java">
+        </div>
+        <div class="skill-name">Java</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/mySQL_icon.png" alt="My SQL">
+        </div>
+        <div class="skill-name">MySQL</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/React_icon.png" alt="React">
+        </div>
+        <div class="skill-name">React</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/Laravel_icon.png" alt="Laravel">
+        </div>
+        <div class="skill-name">Laravel</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/bootstrap_icon.png" alt="Bootstrap">
+        </div>
+        <div class="skill-name">Bootstrap</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/xcode_icon.png" alt="Xcode">
+        </div>
+        <div class="skill-name">Xcode</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/NetBeans_icon.png" alt="NetBeans">
+        </div>
+        <div class="skill-name">NetBeans</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/vs_code_icon.png" alt="VS Code">
+        </div>
+        <div class="skill-name">VS Code</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/firebase_icon.svg" alt="Firebase">
+        </div>
+        <div class="skill-name">Firebase</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/colab_icon.png" alt="Colab">
+        </div>
+        <div class="skill-name">Colab</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/herd_app_icon.png" alt="Herd">
+        </div>
+        <div class="skill-name">Herd</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/roboflow_icon.png" alt="Roboflow">
+        </div>
+        <div class="skill-name">Roboflow</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/github_icon.png" alt="GitHub">
+        </div>
+        <div class="skill-name">GitHub</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/Adobe_Photoshop_icon.png" alt="Photoshop">
+        </div>
+        <div class="skill-name">Photoshop</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/figma_icon.png" alt="Figma">
+        </div>
+        <div class="skill-name">Figma</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">
+          <img src="img/icons/Canva_icon.png" alt="Canva">
+        </div>
+        <div class="skill-name">Canva</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-------------- SECTION 5: Portofolio\Projects -------------->
+  <div class="portfolio-section" id="Portofolio">
+    <h2 style="text-align: center; margin-bottom: 30px; font-size: 2em;">My Projects</h2>
+
+    <div class="projects-container">
+      <!-- Project 1 -->
+      <div class="project">
+        <div class="project-content">
+          <h3 class="project-title">Khadraa Al Yamamah</h3>
+          <span class="project-year">2025</span>
+          <p class="project-description">
+            A smart-city system that uses drones and AI to monitor parks in Makkah.
+            The drones detect maintenance issues and automatically create reports on a dashboard, helping preserve
+            quality of life and enhance visitors’ experience.
+          </p>
+          <div class="project-tech">
+            <div class="tech-icon"><img src="./img/icons/html_icon.png" width="50%" alt="HTML"></div>
+            <div class="tech-icon"><img src="./img/icons/css_icon.png" width="50%" alt="CSS"></div>
+            <div class="tech-icon"><img src="./img/icons/JavaScript_icon.png" width="50%" alt="JavaScript"></div>
+            <div class="tech-icon"><img src="./img/icons/colab_icon.png" width="50%" alt="Colab"></div>
+            <div class="tech-icon"><img src="./img/icons/firebase_icon.svg" width="50%" alt="Firebase"></div>
+            <div class="tech-icon"><img src="./img/icons/bootstrap_icon.png" width="50%" alt="bootstrap"></div>
+            <div class="tech-icon"><img src="./img/icons/vs_code_icon.png" width="50%" alt="VS Code"></div>
+            <div class="tech-icon"><img src="./img/icons/roboflow_icon.png" width="50%" alt="Roboflow"></div>
+          </div>
+        </div>
+        <div class="project-media">
+          <div class="project-placeholder">
+            <img class="project-image" src="./img/project-1.png" alt="Khadraa Al Yamamah">
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project">
+        <div class="project-content">
+          <h3 class="project-title">Kanaf System</h3>
+          <span class="project-year">2025</span>
+          <p class="project-description">
+            A system for analyzing foreign digital content aimed at children using artificial intelligence, with the
+            goal of protecting our children from
+            foreign ideas and beliefs and fostering a generation that upholds our Arab and Islamic identity.
+          </p>
+          <div class="project-tech">
+            <div class="tech-icon"><img src="./img/icons/html_icon.png" width="50%" alt="HTML"></div>
+            <div class="tech-icon"><img src="./img/icons/css_icon.png" width="50%" alt="CSS"></div>
+            <div class="tech-icon"><img src="./img/icons/JavaScript_icon.png" width="50%" alt="JavaScript"></div>
+            <div class="tech-icon"><img src="./img/icons/colab_icon.png" width="50%" alt="Colab"></div>
+            <div class="tech-icon"><img src="./img/icons/firebase_icon.svg" width="50%" alt="Firebase"></div>
+            <div class="tech-icon"><img src="./img/icons/bootstrap_icon.png" width="50%" alt="bootstrap"></div>
+            <div class="tech-icon"><img src="./img/icons/vs_code_icon.png" width="50%" alt="VS Code"></div>
+            <div class="tech-icon"><img src="./img/icons/php_icon.png" width="50%" alt="PHP"></div>
+            <div class="tech-icon"><img src="./img/icons/roboflow_icon.png" width="50%" alt="Roboflow"></div>
+          </div>
+        </div>
+        <div class="project-media">
+          <div class="project-placeholder">
+            <video class="project-video" autoplay loop muted>
+              <source src="./videos/project-2.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project">
+        <div class="project-content">
+          <h3 class="project-title">Tathmeen System</h3>
+          <span class="project-year">2024</span>
+          <p class="project-description">
+            An integrated system for calculating the prices of technical services based on user roles and permissions.
+          </p>
+          <div class="project-tech">
+            <div class="tech-icon"><img src="./img/icons/html_icon.png" width="50%" alt="HTML"></div>
+            <div class="tech-icon"><img src="./img/icons/css_icon.png" width="50%" alt="CSS"></div>
+            <div class="tech-icon"><img src="./img/icons/JavaScript_icon.png" width="50%" alt="JavaScript"></div>
+            <div class="tech-icon"><img src="./img/icons/bootstrap_icon.png" width="50%" alt="bootstrap"></div>
+            <div class="tech-icon"><img src="./img/icons/vs_code_icon.png" width="50%" alt="VS Code"></div>
+            <div class="tech-icon"><img src="./img/icons/php_icon.png" width="50%" alt="PHP"></div>
+            <div class="tech-icon"><img src="./img/icons/mySQL_icon.png" width="50%" alt="MySQL"></div>
+          </div>
+        </div>
+        <div class="project-media">
+          <div class="project-placeholder">
+            <img class="project-image" src="./img/project-3.jpeg" alt="Tathmeen">
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project">
+        <div class="project-content">
+          <h3 class="project-title">JoyfulPaws Website</h3>
+          <span class="project-year">2024</span>
+          <p class="project-description">
+            A website that supports pet owners with medical care, grooming, supplies, and pet adoption services.
+          </p>
+          <div class="project-tech">
+            <div class="tech-icon"><img src="./img/icons/html_icon.png" width="50%" alt="HTML"></div>
+            <div class="tech-icon"><img src="./img/icons/css_icon.png" width="50%" alt="CSS"></div>
+            <div class="tech-icon"><img src="./img/icons/JavaScript_icon.png" width="50%" alt="JavaScript"></div>
+            <div class="tech-icon"><img src="./img/icons/bootstrap_icon.png" width="50%" alt="bootstrap"></div>
+            <div class="tech-icon"><img src="./img/icons/vs_code_icon.png" width="50%" alt="VS Code"></div>
+            <div class="tech-icon"><img src="./img/icons/php_icon.png" width="50%" alt="PHP"></div>
+            <div class="tech-icon"><img src="./img/icons/mySQL_icon.png" width="50%" alt="MySQL"></div>
+          </div>
+        </div>
+        <div class="project-media">
+          <div class="project-placeholder">
+            <video class="project-video" autoplay loop muted>
+              <source src="./videos/project-4.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project">
+        <div class="project-content">
+          <h3 class="project-title">Bunyan Game</h3>
+          <span class="project-year">2023</span>
+          <p class="project-description">
+            A GUI-based game application in the Java language that contains three stages, each stage a floor of the
+            house the player wants to build.
+          </p>
+          <div class="project-tech">
+            <div class="tech-icon"><img src="./img/icons/Java_icon.png" width="50%" alt="Java"></div>
+            <div class="tech-icon"><img src="./img/icons/mySQL_icon.png" width="50%" alt="MySQL"></div>
+          </div>
+        </div>
+        <div class="project-media">
+          <div class="project-placeholder">
+            <video class="project-video" autoplay loop muted>
+              <source src="./videos/project-5.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6 -->
+      <div class="project">
+        <div class="project-content">
+          <h3 class="project-title">The Lost Kemo</h3>
+          <span class="project-year">2023</span>
+          <p class="project-description">
+            An animated film for children that tells the story of 'the lost Kemo' using Xcode and applying CG concepts.
+          </p>
+          <div class="project-tech">
+            <div class="tech-icon"><img src="./img/icons/c_plus_icon.png" width="50%" alt="C++"></div>
+            <div class="tech-icon"><img src="./img/icons/xcode_icon.png" width="50%" alt="Xcode"></div>
+          </div>
+        </div>
+        <div class="project-media">
+          <div class="project-placeholder">
+            <video class="project-video" autoplay loop muted>
+              <source src="./videos/project-6.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-------------- SECTION 6: Contact -------------->
+  <div class="contact-section contact" id="Contact">
+    <h2 style="text-align: center; margin-bottom: 30px; font-size: 2em;">Contact Me</h2>
+    <p class="contact-subtitle">Got a question? Send me a message, and I'll get back to you soon.</p>
+
+    <div class="contact-form">
+
+      <!-- Success message alert -->
+      <div id="successMessage"
+        style="display: none; background: rgba(46, 204, 113, 0.2); color: white; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center;">
+        ✅ Sent successfully ✅
+      </div>
+
+      <!-- Contact Form -->
+      <form id="contactForm">
+        <!-- 1. input Name -->
+        <div class="form-elem">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <!-- 2. input Email -->
+        <div class="form-elem">
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <!-- 3. input Message -->
+        <div class="form-elem">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <!-- Submit button -->
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+
+  </div>
+  <script src="./scripts/script.js"></script>
+</body>
+
+</html>

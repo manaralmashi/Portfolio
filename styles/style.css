@@ -1,0 +1,785 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-size: 1.5rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: #10081a;
+    height: 100vh;
+    overflow-x: hidden;
+    color: white;
+    /* add the grid background (learned from `https://stackoverflow.com/questions/68960538/how-to-draw-a-grid-with-background-image`)*/
+    background-image:
+        repeating-linear-gradient(to bottom, transparent, transparent 19px, rgba(29, 22, 38, 0.2) 19px, rgba(29, 22, 38, 0.2) 20px),
+        repeating-linear-gradient(to right, transparent, transparent 19px, rgba(29, 22, 38, 0.2) 19px, rgba(29, 22, 38, 0.2) 20px);
+    background-attachment: fixed;
+    background-size: 100% 100%;
+}
+
+/* Fugaz One Font */
+.fugaz-one-regular {
+    font-family: "Fugaz One", sans-serif;
+    font-style: normal;
+    font-size: 2.5rem;
+    color: rgb(255, 255, 255);
+}
+
+/* fixed blurs in background */
+.blur-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.blur {
+    position: absolute;
+    width: 12rem;
+    height: 12rem;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    animation: move 10s ease-in-out infinite alternate;
+}
+
+/* 1. blue blur */
+.blur1 {
+    background-color: rgba(31, 195, 255, 0.7);
+    top: 20%;
+    left: 30%;
+    animation-delay: 0s;
+}
+
+/* 2. pink blur */
+.blur2 {
+    background-color: rgba(255, 105, 180, 0.7);
+    top: 30%;
+    left: 50%;
+    animation-delay: 3s;
+}
+
+/* 3. green blur */
+.blur3 {
+    background-color: rgba(144, 238, 144, 0.7);
+    top: 70%;
+    left: 40%;
+    animation-delay: 6s;
+}
+
+/* the move for blurs */
+/* Learned from `https://stackoverflow.com/questions/66618076/css-keyframe-translatex-and-rotatey-on-both-ends` */
+@keyframes move {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(50px, -30px);
+    }
+
+    50% {
+        transform: translate(-40px, 40px);
+    }
+
+    75% {
+        transform: translate(30px, -20px);
+    }
+
+    100% {
+        transform: translate(-30px, 30px);
+    }
+}
+
+/* for sections */
+.content-section {
+    height: 100vh;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    font-size: 2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* ------------------------------------------ SECTION 1: NAV BAR ------------------------------------------ */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+    background: rgba(16, 8, 26, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+    padding: 0 34px;
+}
+
+#logo {
+    width: 80px;
+    height: auto;
+    display: block;
+}
+
+nav .links {
+    display: flex;
+    align-items: center;
+}
+
+nav .links a {
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-left: 32px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav .links a:hover {
+    color: rgb(222, 144, 255);
+}
+
+/* ------------------------------------------ SECTION 2: Hero\Home ------------------------------------------ */
+.hero-section {
+    transform: translateY(90px);
+    text-align: center;
+    margin: 5% 0% 0% 0%;
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+}
+
+.hero-section .name {
+    font-size: 5rem;
+    color: rgb(222, 144, 255);
+    animation-delay: 1.6s;
+    animation: fadeInUp 2s ease forwards;
+    /* background-color: linear-gradient(to right, #de90ff, #e74cdf); */
+}
+
+.hero-section .text-name {
+    animation-delay: 1.6s;
+    animation: fadeInUp 1.5s ease backwards;
+}
+
+.floating-btn {
+    position: relative;
+    display: inline-block;
+    padding: 10px 40px;
+    margin: 20px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border: 2px solid rgba(79, 79, 79, 0.1);
+    border-radius: 20px;
+    background: transparent;
+    animation: float-move 4s ease-in-out infinite;
+    backdrop-filter: blur(2px);
+    overflow: visible;
+    z-index: 5;
+}
+
+/* about btn */
+.floating-btn.first {
+    right: 360px;
+    left: auto;
+}
+
+/* tech btn */
+.floating-btn.sec {
+    left: 360px;
+    right: auto;
+}
+
+/* text on floating-btn */
+.floating-btn div {
+    position: relative;
+    color: rgb(31, 195, 255);
+    z-index: 2;
+    margin: 0;
+    font-family: "Fugaz One", sans-serif;
+}
+
+/* blur on floating-btn */
+.floating-btn .blur {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    width: 90%;
+    height: 90%;
+    background: rgb(93, 231, 255);
+    filter: blur(40px);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    animation: float-move 4s ease-in-out infinite;
+}
+
+@keyframes float-move {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.floating-btn:hover {
+    border: 2px solid rgba(93, 231, 255, 0.3);
+}
+
+.floating-btn:hover .blur {
+    width: 110%;
+    height: 110%;
+    background: rgb(93, 231, 255);
+}
+
+p {
+    color: #ddd;
+    margin: 10px 0;
+}
+
+/* 3 buttons for contact */
+.bottom-bar {
+    position: fixed;
+    /* bottom: 30px; */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+}
+
+/* copied buttons styles from `https://abdullah-portfolio-dev.vercel.app/` */
+.glow-box {
+    --size: 4rem;
+    width: var(--size);
+    height: var(--size);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: inset 0 0 2px var(--clr), inset 0 0 8px var(--clr);
+    position: relative;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.glow-box::before,
+.glow-box::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: var(--clr);
+    filter: blur(10px);
+    opacity: 0.8;
+}
+
+.glow-box::before {
+    width: 70%;
+    height: 70%;
+    bottom: -40%;
+}
+
+.glow-box::after {
+    width: 40%;
+    height: 40%;
+    bottom: -20%;
+}
+
+.glow-box:hover {
+    transform: translateY(-6px);
+    box-shadow: inset 0 0 2px var(--clr), inset 0 0 8px var(--clr), 0 0 10px var(--clr);
+}
+
+.glow-box svg {
+    width: 50%;
+    height: 50%;
+    fill: currentColor;
+    color: var(--clr);
+}
+
+/* learned '@media' from `https://www.youtube.com/watch?v=74mXM4-ds18` */
+@media (max-width: 700px) {
+    .glow-box {
+        --size: 3.5rem;
+    }
+
+    .floating-btn {
+        padding: 8px 30px;
+        font-size: 1rem;
+    }
+
+    .hero-section .name {
+        font-size: 3rem;
+    }
+
+    nav .links a {
+        margin-left: 16px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ------------------------------------------ SECTION 3: About Me ------------------------------------------ */
+.content-section.about-me {
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.about-container {
+    width: 80%;
+    max-width: 800px;
+    background-color: rgba(72, 62, 62, 0.158);
+    border-radius: 15px;
+    padding: 30px;
+    transition: all 0.3s ease;
+    /* border: 1px solid rgba(221, 221, 221, 0.2); */
+    margin-bottom: 30px;
+    backdrop-filter: blur(5px);
+}
+
+#about-paragraph {
+    color: #d0d0d0;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    text-align: justify;
+    margin: 0;
+}
+
+#SE {
+    color: rgba(222, 144, 255, 0.7);
+    font-family: "Fugaz One", sans-serif;
+    /* font-size: medium; */
+}
+
+.cv-btn {
+    position: relative;
+    display: inline-block;
+    padding: 12px 40px;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border: 2px solid rgba(79, 79, 79, 0.1);
+    border-radius: 20px;
+    background: transparent;
+    animation: float-move 4s ease-in-out infinite;
+    backdrop-filter: blur(2px);
+    overflow: visible;
+    color: rgb(31, 195, 255);
+    font-family: "Fugaz One", sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cv-btn .blur {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    width: 90%;
+    height: 90%;
+    background: rgba(93, 231, 255, 0.3);
+    filter: blur(40px);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    animation: float-move 4s ease-in-out infinite;
+}
+
+.cv-btn:hover {
+    border: 2px solid rgba(93, 231, 255, 0.1);
+}
+
+.cv-btn:hover .blur {
+    width: 100%;
+    height: 100%;
+    background: rgba(93, 231, 255, 0.5);
+}
+
+@keyframes float-move {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@media (max-width: 900px) {
+    .about-container {
+        width: 90%;
+        padding: 20px;
+    }
+
+    #about-paragraph {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    #about-paragraph {
+        font-size: 1rem;
+    }
+
+    .cv-btn {
+        padding: 10px 30px;
+        font-size: 1rem;
+    }
+}
+
+/* ------------------------------------------ SECTION 4: Techs/Skills ------------------------------------------ */
+.content-section.tech {
+    display: contents;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.skill-item {
+    width: 120px;
+    height: 120px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(221, 221, 221, 0.2);
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
+    background-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.skill-icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.skill-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.skill-name {
+    color: #ddd;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* learned '@media' from `https://www.youtube.com/watch?v=74mXM4-ds18` */
+/* 1. Large size */
+@media (max-width: 1200px) {
+    .skills-container {
+        gap: 15px;
+    }
+
+    .skill-item {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* 2. Medium size */
+@media (max-width: 900px) and (min-width: 601px) {
+    .skill-item {
+        width: 80px;
+        height: 80px;
+    }
+
+    .skill-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .skill-name {
+        font-size: 12px;
+    }
+}
+
+/* 3. Small size */
+@media (max-width: 600px) {
+    .skills-container {
+        gap: 10px;
+    }
+
+    .skill-item {
+        width: 70px;
+        height: 70px;
+    }
+
+    .skill-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .skill-name {
+        font-size: 10px;
+    }
+}
+
+
+/* ------------------------------------------ SECTION 5: Portofolio\Projects ------------------------------------------ */
+.portfolio-section {
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+    top: 20%;
+}
+
+.projects-container {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    max-width: 1200px;
+    margin-top: 5%;
+    margin: 5% 5% 0%;
+    justify-self: center;
+}
+
+.project {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    animation: fadeInUp 1s ease forwards;
+    opacity: 0;
+}
+
+/* Learn 'animation-delay' from `https://developer.mozilla.org/en-US/docs/Web/CSS/animation-delay` */
+.project:nth-child(1) { animation-delay: 0.6s; }
+.project:nth-child(2) { animation-delay: 1.0s; }
+.project:nth-child(3) { animation-delay: 1.4s; }
+.project:nth-child(4) { animation-delay: 1.8s; }
+.project:nth-child(5) { animation-delay: 2.0s; }
+.project:nth-child(6) { animation-delay: 2.4s; }
+.project:nth-child(7) { animation-delay: 2.8s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.project-content {
+    flex: 1;
+}
+
+.project-title {
+    font-size: 1.8rem;
+    color: rgba(144, 238, 144, 0.7);
+    margin-bottom: 10px;
+}
+
+.project-year {
+    display: inline-block;
+    background: rgba(93, 231, 255, 0.2);
+    color: rgb(93, 231, 255);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.project-description {
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.project-tech {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.tech-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+}
+
+.tech-icon:hover {
+    transform: scale(1.2);
+    background: rgba(93, 231, 255, 0.3);
+}
+
+.project-media {
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.5s ease;
+}
+
+.project-media:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(93, 231, 255, 0.2);
+}
+
+.project-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-video {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-placeholder {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(45deg, #10081a, #2a1b3d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.2rem;
+}
+
+@media (max-width: 900px) {
+    .project {
+        flex-direction: column !important;
+        gap: 20px;
+    }
+
+    .project-media,
+    .project-content {
+        width: 100%;
+    }
+}
+
+
+/* ------------------------------------------ SECTION 6: Contact ------------------------------------------ */
+
+.contact-section.contact {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    padding: 10% 20px;
+    top: 20%;
+}
+
+.contact-subtitle {
+    color: #ddddddc2;
+    margin-bottom: 40px;
+    font-size: 1.2rem;
+}
+
+.contact-form {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 40px;
+}
+
+.form-elem {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-elem label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ddd;
+    font-size: 1.3rem;
+}
+
+.form-elem input,
+.form-elem textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(221, 221, 221, 0.2);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: rgb(227, 227, 227);
+    font-size: 1rem;
+}
+
+.form-elem textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* Learn 'Making a nice neon button' from `https://medium.com/@zellwk/making-a-nice-neon-button-e4969762b461` */
+.submit-btn {
+    background: transparent;
+    color: #90ee90;
+    border: 2px solid #90ee90;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: "Gill Sans", sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.submit-btn:hover {
+    background: rgba(144, 238, 144, 0.2);
+    box-shadow: 0 0 15px rgba(144, 238, 144, 0.4);
+}
